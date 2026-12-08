@@ -8,6 +8,7 @@
   <style>
     :root {
       color-scheme: light;
+      font-size: calc(100% + 2px);
       --navy: #102c55;
       --blue: #184775;
       --red: #ab1733;
@@ -31,17 +32,17 @@
     .brand-bar { background: var(--navy); border-bottom: 4px solid var(--red); color: white; }
     .brand-inner { max-width: 1192px; margin: auto; padding: 11px 24px; display: flex; align-items: center; gap: 16px; }
     .brand-mark { display: block; width: 86px; height: 43px; object-fit: contain; background: white; border-radius: 5px; flex: none; }
-    .brand-inner p { font-size: 13px; letter-spacing: .02em; }
+    .brand-inner p { font-size: 15px; letter-spacing: .02em; }
     .workspace { max-width: 1192px; padding: 29px 24px 50px; margin: auto; }
     .heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 22px; }
-    h1 { font-size: clamp(27px, 4vw, 37px); font-weight: 800; line-height: 1.2; }
+    h1 { font-size: clamp(29px, calc(4vw + 2px), 39px); font-weight: 800; line-height: 1.2; }
     .heading p { color: var(--muted); margin-top: 7px; }
     .panel { border: 1px solid var(--line); border-radius: 13px; background: white; margin-bottom: 16px; box-shadow: 0 2px 6px #102c5508; }
     .scan-panel { padding: 19px 20px; }
-    .field-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .field-label { display: block; font-size: 16px; font-weight: 700; margin-bottom: 5px; }
     .scan-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
     input { color: var(--navy); border: 1px solid #aebdd0; border-radius: 7px; padding: 9px 11px; background: white; min-width: 0; }
-    .scan-controls input { min-height: 47px; font-size: 17px; }
+    .scan-controls input { min-height: 47px; font-size: 19px; }
     input[aria-invalid="true"] { border: 2px solid var(--red); }
     .button { border: 1px solid transparent; border-radius: 7px; padding: 9px 15px; font-weight: 700; display: inline-flex; justify-content: center; align-items: center; gap: 8px; white-space: nowrap; min-height: 43px; }
     .button svg { width: 18px; height: 18px; }
@@ -51,11 +52,11 @@
     .outline:hover:enabled { background: var(--pale); }
     .print-button { color: white; background: var(--red); }
     .print-button:hover:enabled { background: #861128; }
-    .hint, .scan-status { font-size: 13px; margin-top: 8px; }
+    .hint, .scan-status { font-size: 15px; margin-top: 8px; }
     .hint { color: var(--muted); }
     .scan-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px 12px; margin-top: 7px; }
     .scan-meta .hint { margin: 0; }
-    .catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; font-size: 13px; }
+    .catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 10px; font-size: 15px; }
     #catalog-status { font-weight: 700; color: var(--muted); }
     #catalog-status[data-kind="ready"] { color: #155d43; }
     #catalog-status[data-kind="error"] { color: var(--red); }
@@ -67,20 +68,20 @@
     .choices .button { text-align: left; white-space: normal; }
     .camera { margin-top: 13px; padding: 10px; border-radius: 8px; background: #10253e; color: white; }
     .camera video { display: block; width: 100%; max-height: 300px; background: #081425; border-radius: 4px; }
-    .camera p { margin-top: 7px; text-align: center; font-size: 13px; }
+    .camera p { margin-top: 7px; text-align: center; font-size: 15px; }
     .settings { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; padding: 14px 20px; }
     .settings input { width: 100%; }
-    .date-warning { font-size: 12px; margin-top: 4px; }
+    .date-warning { font-size: 14px; margin-top: 4px; }
     .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-    .section-head h2, .preview > h2 { font-size: 19px; }
-    #item-count { color: var(--muted); font-size: 13px; }
+    .section-head h2, .preview > h2 { font-size: 21px; }
+    #item-count { color: var(--muted); font-size: 15px; }
     .table-wrap { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; text-align: left; }
     th { font-weight: 700; }
     .products { min-width: 815px; }
-    .products th { background: var(--pale); color: var(--blue); font-size: 12px; white-space: nowrap; }
+    .products th { background: var(--pale); color: var(--blue); font-size: 14px; white-space: nowrap; }
     .products th, .products td { padding: 9px 12px; }
-    .products td { border-bottom: 1px solid #e8edf4; vertical-align: middle; font-size: 14px; }
+    .products td { border-bottom: 1px solid #e8edf4; vertical-align: middle; font-size: 16px; }
     .products .name-cell { min-width: 170px; font-weight: 700; overflow-wrap: anywhere; }
     .mono { font-family: "IBM Plex Mono", Consolas, monospace; white-space: nowrap; }
     .right { text-align: right; }
@@ -88,39 +89,170 @@
     .line-total { color: var(--red); font-weight: 700; white-space: nowrap; }
     .products input { padding: 4px 6px; min-height: 34px; }
     .qty-input { width: 60px; text-align: center; }
-    .date-input { width: 105px; }
+    .date-input { width: 120px; }
     .price-input { width: 84px; }
     .remove { color: var(--red); background: #fff3f5; border: 0; padding: 6px 9px; border-radius: 6px; }
     .remove:hover { background: #fbe2e8; }
     .empty { color: var(--muted); padding: 27px 20px; text-align: center; }
     .totals { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 13px 20px; border-top: 1px solid var(--line); }
-    .totals strong { color: var(--red); font-size: 23px; text-align: right; }
-    .preview { padding: 15px 20px 20px; }
-    .preview > h2 { margin-bottom: 11px; }
-    .labels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
-    .label { padding: 10px; border: 1px dashed #91a0b3; background: white; color: #152437; min-width: 0; }
-    .label-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; gap: 8px; border-bottom: 1px solid #dfe6ee; margin-bottom: 5px; padding-bottom: 4px; }
-    .label-head h2 { grid-area: 1 / 2; min-width: 0; text-align: center; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; }
-    .label-head .brand-mark { grid-area: 1 / 3; width: 64px; height: 32px; }
-    .label table { table-layout: fixed; font-size: 11px; line-height: 1.24; }
-    .label th, .label td { padding: 3px 4px; border-bottom: 1px solid #e1e6ed; overflow-wrap: anywhere; }
-    .label th { background: #fcecf0; color: #801530; }
-    .label .label-number { width: 9%; }
-    .label .label-qty { width: 11%; }
+    .totals strong { color: var(--red); font-size: 25px; text-align: right; }
+    .preview { padding: 18px 20px 20px; background: #f8f8f9; }
+    .preview > h2 { margin-bottom: 14px; }
+    .labels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .label {
+      --ink: #192e4b;
+      --accent: #932a3d;
+      --foil: #b3935e;
+      --rule: #e3dccc;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      border: 1px solid #cfc5b3;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 3px 12px #17273b0a;
+      font-family: "Inter", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .label-content { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+    .label.for-scanning { --accent: #274769; }
+    .label-head {
+      position: relative;
+      padding: 14px 18px 13px;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--foil);
+      background: #fbf8f1;
+    }
+    .label-head::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 19px;
+      width: 22px;
+      height: 42px;
+      background: linear-gradient(90deg, var(--accent) 12%, #e0c79c 12% 16%, var(--accent) 16% 84%, #e0c79c 84% 88%, var(--accent) 88%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
+    }
+    .label-brandline { display: flex; align-items: center; gap: 11px; padding-right: 32px; }
+    .label-head .brand-mark { width: 64px; height: 32px; border-radius: 0; background: transparent; }
+    .label-kind { border-left: 1px solid var(--foil); padding-left: 11px; font-size: 13px; font-weight: 700; color: var(--accent); }
+    .label-head h2 {
+      margin-top: 7px;
+      padding-right: 9px;
+      font: 700 28px/1.42 "Noto Serif Thai", "Leelawadee UI", Georgia, serif;
+      overflow-wrap: anywhere;
+    }
+    .label-body { padding: 11px 16px 0; }
+    .label table { width: 100%; table-layout: fixed; font-size: 14px; line-height: 1.48; }
+    .label th, .label td { vertical-align: middle; padding: 6px 4px; overflow-wrap: anywhere; }
+    .label th { border-bottom: 1px solid #a2aebb; color: var(--ink); background: #eef2f5; font-size: 13px; }
+    .label td { border-bottom: 1px solid #dfe4e9; }
+    .label tbody tr:nth-child(even) { background: #fafbfc; }
+    .label td:first-child:not(:only-child) { padding-left: 6px; }
+    .label .label-number { width: 8%; text-align: center; }
+    .label .label-qty { width: 10%; }
     .label .label-price { width: 17%; }
-    .label .label-expiry { width: 19%; }
-    .label .label-barcode { width: 43%; }
-    .label .label-total { color: var(--red); font-size: 15px; font-weight: 800; text-align: right; margin-top: 5px; }
-    .label .vat { color: #465165; text-align: right; font-size: 10px; }
-    .label .notes { font-size: 10px; line-height: 1.32; margin-top: 5px; }
-    .label .return-note { padding: 4px 6px; margin-top: 4px; border-left: 2px solid var(--red); background: #fcecf0; color: #801530; font-weight: 700; }
-    .barcode-svg { display: block; max-width: 100%; width: auto; height: 31px; margin: 0 auto; }
-    .barcode-text { display: block; text-align: center; overflow-wrap: anywhere; }
+    .label .label-expiry { width: 21%; text-align: right; }
+    .label .amount { font-weight: 700; }
+    .label-footer { margin: auto 16px 0; padding: 12px 0 14px; }
+    .label-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px 12px;
+      padding: 9px 11px;
+      background: #f8f4ec;
+      border-top: 2px solid var(--accent);
+      border-bottom: 1px solid var(--rule);
+    }
+    .label-summary strong { font-size: 17px; }
+    .label .vat { color: #495667; font-size: 12px; }
+    .label-total { margin-left: auto; max-width: 100%; text-align: right; overflow-wrap: anywhere; font-size: 23px; line-height: 1.35; font-weight: 750; color: var(--accent); }
+    .label .notes { font-size: 12.5px; line-height: 1.5; }
+    .label-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 9px 0 6px; }
+    .label-dates p + p { padding-left: 10px; border-left: 1px solid var(--rule); }
+    .label-dates span { display: block; color: #4d5b6d; }
+    .label-dates strong { font-size: 13.5px; }
+    .label .notes [lang="en"] { display: block; margin-top: 2px; color: #405168; font-weight: 400; }
+    .label .return-note { margin-top: 6px; border-left: 2px solid var(--accent); padding-left: 8px; font-weight: 600; }
+    .barcode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #dfe4e9;
+      border-left: 1px solid #dfe4e9;
+    }
+    .barcode-card {
+      min-width: 0;
+      padding: 8px 4px 7px;
+      border-right: 1px solid #dfe4e9;
+      border-bottom: 1px solid #dfe4e9;
+      background: white;
+      color: #192e4b;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .barcode-svg { display: block; width: 100%; height: 11mm; margin: 0 auto; }
+    .barcode-text { display: block; font: 12px/1.3 Consolas, monospace; overflow-wrap: anywhere; color: #111; }
+    .barcode-name { display: block; margin-top: 4px; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+
     #print-area { position: absolute; top: 0; left: -12000px; width: 280mm; }
-    .print-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3mm; width: 280mm; align-items: stretch; }
-    .print-sheet .label { min-height: 190mm; padding: 3mm; }
-    .print-sheet .label table { font-size: 10px; }
-    .print-sheet .barcode-svg { height: 30px; }
+    /* The print dialog and the off-screen measuring area use the same A4 geometry. */
+    .print-sheet {
+      display: grid;
+      grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+      gap: 3mm;
+      width: 280mm;
+      height: 191mm;
+    }
+    .print-sheet .label { display: block; position: relative; min-height: 0; box-shadow: none; overflow: hidden; }
+    .print-sheet .label-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100%;
+      transform-origin: top left;
+    }
+    .print-sheet .label-head { display: flex; align-items: center; gap: 10px; padding: 2mm 10mm 2mm 3mm; }
+    .print-sheet .label-head::after { right: 3mm; width: 4mm; height: 7mm; }
+    .print-sheet .label-brandline { display: contents; }
+    .print-sheet .label-head .brand-mark { flex: none; width: 53px; height: 27px; }
+    .print-sheet .label-kind { order: 1; flex: none; padding-left: 7px; }
+    .print-sheet .label-head h2 { flex: 1; min-width: 0; margin: 0; padding: 0; font-size: 22px; line-height: 1.25; }
+    .print-sheet .label-body { padding: 2mm 3mm 0; }
+    .print-sheet .label table { font-size: 13px; line-height: 1.28; }
+    .print-sheet .label td, .print-sheet .label th { padding: 2px 3px; }
+    .print-sheet .label .label-number { width: 7%; }
+    .print-sheet .label .label-qty { width: 9%; }
+    .print-sheet .label .label-price { width: 15%; }
+    .print-sheet .label .label-expiry { width: 18%; }
+    .print-sheet .label-footer { margin-right: 3mm; margin-left: 3mm; padding: 2mm 0; }
+    .print-sheet .label-summary { padding: 3px 7px; }
+    .print-sheet .label-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+    .print-sheet .label .notes { line-height: 1.32; }
+    .print-sheet .label-dates { margin: 5px 0 4px; }
+    .print-sheet .label .return-note { margin-top: 4px; }
+    .print-sheet .barcode-card { padding: 2.1mm 1mm; }
+    @media screen and (max-width: 900px) {
+      .labels { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media screen and (max-width: 480px) {
+      .labels { gap: 14px; }
+      .labels .label-head { padding: 10px 11px; }
+      .labels .label-head h2 { font-size: 24px; }
+      .labels .label-body { padding: 8px 6px 0; }
+      .labels .label-footer { margin-right: 8px; margin-left: 8px; }
+      .labels .label table { font-size: 13px; }
+      .labels .label td, .labels .label th { padding: 4px 2px; }
+      .labels .label .label-number { width: 9%; }
+      .labels .label .label-qty { width: 12%; }
+      .labels .label .label-expiry { width: 12ch; }
+    }
     @media (max-width: 660px) {
       .brand-inner, .workspace { padding-left: 13px; padding-right: 13px; }
       .workspace { padding-top: 19px; }
@@ -128,7 +260,7 @@
       .scan-panel, .settings, .section-head, .totals, .preview { padding-left: 13px; padding-right: 13px; }
       .scan-controls { grid-template-columns: minmax(0, 1fr) auto; }
       #camera-button { grid-column: 1 / -1; justify-self: start; }
-      .labels, .settings { grid-template-columns: minmax(0, 1fr); }
+      .settings { grid-template-columns: minmax(0, 1fr); }
     }
     @page { size: A4 landscape; margin: 8mm; }
     @media print {
@@ -197,7 +329,7 @@
         </label>
         <label>
           <span class="field-label">กำหนดเปลี่ยนหรือคืน (พ.ศ.)</span>
-          <input id="return-date" type="text" value="28/02/2570" inputmode="numeric" maxlength="10" aria-describedby="return-warning">
+          <input id="return-date" type="text" value="28/02/2569" inputmode="numeric" maxlength="10" aria-describedby="return-warning">
           <span id="return-warning" class="date-warning" hidden></span>
         </label>
       </section>
@@ -237,6 +369,7 @@
     const LOGO_URL = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJiIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMjQwIDEyMCI+PGRlZnM+PHN0eWxlPi5le2ZpbGw6I2M3MjEyNzt9LmUsLmZ7ZmlsbC1ydWxlOmV2ZW5vZGQ7fS5me2ZpbGw6IzJkMmI3NDt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9ImMiPjxwYXRoIGNsYXNzPSJmIiBkPSJtMTguMzEsMTA1LjQ4Yy41NS0xLjM1LDEuMDQtMi40OSwxLjQ4LTMuNDIuNDMtLjk0LjgzLTEuNjgsMS4xOC0yLjIzLjIxLS4zNC40Ny0uNTkuNzYtLjc1Ljg1LS40NSwyLjQzLS40NywzLjMyLS4wOC4yMy4xLjQuMjcuNTIuNS4xMS4yMy4xOS41OC4yMywxLjA0LjA0LjQ2LjA2LDEuMDcuMDUsMS44NXYxMi4yM2MwLC43Ny0uMDIsMS4zOS0uMDUsMS44NC0uMDQuNDYtLjExLjgtLjIzLDEuMDQtLjEyLjIzLS4yOS40LS41Mi41LS4yMi4xLS41Mi4xOC0uOS4yNGwtLjkyLjE3Yy0uMDkuMDctLjE1LjE5LS4xNy4zNC0uMDMuMTYtLjAzLjMxLDAsLjQ4LjAzLjE1LjA5LjI3LjE3LjM0Ljg4LS4wMywxLjc0LS4wNiwyLjU3LS4wNy44Mi0uMDIsMS42My0uMDMsMi40Mi0uMDNzMS41Ni4wMSwyLjM3LjAzYy44MS4wMSwxLjY3LjA0LDIuNTUuMDcuMDktLjA3LjE1LS4xOS4xOS0uMzQuMDMtLjE2LjA0LS4zMS4wMS0uNDgtLjAyLS4xNi0uMDgtLjI3LS4xNi0uMzRsLS45Mi0uMTdjLS4zNy0uMDYtLjY3LS4xNC0uOS0uMjQtLjIzLS4xLS40LS4yNy0uNTItLjUtLjExLS4yNC0uMTktLjU4LS4yMy0xLjA0LS4wNC0uNDUtLjA2LTEuMDctLjA2LTEuODR2LTEyLjIzYzAtLjc4LjAyLTEuMzkuMDYtMS44NS4wNC0uNDUuMTEtLjguMjMtMS4wNC4xMi0uMjMuMjktLjQuNTItLjUuMjMtLjEuNTMtLjE4LjktLjI0bC45Mi0uMTdjLjA5LS4wNy4xNS0uMTkuMTgtLjM1LjAzLS4xNi4wMy0uMzEsMC0uNDctLjAzLS4xNS0uMDktLjI3LS4xOC0uMzQtLjg4LjAzLTEuNzQuMDUtMi41Ni4wNy0zLjg5LjExLTguMDMuMTMtMTEuOSwwLS42NS0uMDItMS4zNi0uMDQtMi4xMi0uMDctLjEzLjA2LS4yMi4xNi0uMjcuMy0uMDUuMTQtLjA2LjI5LS4wMy40NS4wMy4xNi4wOC4yOC4xNy4zOGwxLjA1LjIzYy4zOS4wOS42Ni4xOC44Mi4yNy4xNi4wOC4yMy4xOC4yMy4yOSwwLC4wOS0uMDMuMjQtLjA4LjQ0LS4wNi4xOS0uMTQuNDQtLjI1Ljc2LS4wOC4yMy0uMi41NS0uMzQuOTUtLjE1LjQtLjMyLjg2LS41MSwxLjM4LS4xOS41MS0uMzksMS4wNC0uNiwxLjU5LS4yMS41NS0uNDIsMS4wOS0uNjEsMS42MS0uMi41Mi0uMzkuOTktLjU1LDEuNDJsLTEuMjUsMy4xM2MtLjEzLjM0LS4yNy42OC0uNDIsMS4wMS0uMTUuMzQtLjI5LjY2LS40My45NS0uMTMuMjktLjI0LjUzLS4zMy43My0uMTEtLjI5LS4yNy0uNjctLjQ1LTEuMTUtLjE5LS40Ny0uNC0xLjAyLS42My0xLjY0bC0yLjg4LTcuNDhjLS4yNi0uNjctLjQ5LTEuMjYtLjY5LTEuNzgtLjItLjUyLS4zNS0uOTMtLjQ2LTEuMjYtLjExLS4zMi0uMTYtLjUzLS4xNi0uNjIsMC0uMTUuMDYtLjI4LjE5LS4zOC4xMi0uMTEuMzQtLjE5LjYzLS4yNmwuOTgtLjJjLjA3LS4xLjExLS4yMy4xNC0uMzguMDMtLjE1LjAzLS4yOSwwLS40My0uMDMtLjE0LS4wOC0uMjQtLjE3LS4zMS0uNjYuMDItMS4yNy4wNC0xLjgzLjA1LS41NS4wMi0xLjA4LjAzLTEuNTguMDMtLjUsMC0xLjAxLjAxLTEuNS4wMS0uNTYsMC0xLjA4LDAtMS41NC0uMDItLjQ3LS4wMS0uOTMtLjAzLTEuNC0uMDUtLjQ2LS4wMi0uOTctLjAzLTEuNTItLjA0LS4xLjA2LS4xNy4xNS0uMjIuMjgtLjA1LjEzLS4wNy4yOC0uMDUuNDMuMDEuMTYuMDYuMjkuMTUuNDJsMS4zMS4zM2MuMjYuMDYuNDcuMTMuNjUuMjEuMTguMDkuMzUuMjQuNTEuNDYuMTYuMjEuMzQuNTUuNTQsMSwuMi40Ni40NSwxLjA3Ljc2LDEuODZsNS4zMSwxMy41M2MuMTEuMjkuMjQuNi4zNi45NC4xMi4zNC4yNS42OS4zNywxLjA0LjEyLjM1LjIzLjY4LjM1Ljk5LjExLjMyLjIxLjU5LjMuODIuMS4wOC4yMi4xNS4zNy4xOS4xNS4wNS4zMi4wNy41Mi4wNy4yNSwwLC40Ni0uMDIuNjYtLjA3LjE5LS4wNC4zNi0uMTEuNDktLjE5LjI1LS42Mi41Mi0xLjMzLjgxLTIuMTQuMjktLjgxLjY0LTEuNzQsMS4wNC0yLjc5LjQtMS4wNS44Ny0yLjI0LDEuNDMtMy41OGwyLjM5LTUuNzVaIi8+PHBhdGggY2xhc3M9ImYiIGQ9Im00Mi4xOSwxMDIuMzJjMC0uNzYuMDItMS4zOC4wNS0xLjgzLjA0LS40NS4xMS0uOC4yMy0xLjA0LjExLS4yMy4yOC0uNC41LS41LjIyLS4wOS41Mi0uMTcuODgtLjIybC44NS0uMTNjLjA5LS4wNy4xNS0uMTkuMTctLjM1LjAzLS4xNi4wMy0uMzEsMC0uNDctLjAzLS4xNS0uMDktLjI3LS4xNy0uMzQtLjgyLjAzLTEuNjQuMDUtMi40NS4wNy0uODEuMDItMS42Mi4wMy0yLjQuMDMtMS41NywwLTMuMjEtLjAzLTQuOTEtLjEtLjEzLjA3LS4yMi4xOS0uMjYuMzQtLjA1LjE2LS4wNi4zMi0uMDIuNDcuMDMuMTYuMS4yOC4yMS4zNWwuOTUuMTNjLjM3LjA0LjY2LjExLjg4LjIxLjIyLjEuMzkuMjYuNS41LjExLjI0LjE5LjU4LjIzLDEuMDQuMDQuNDYuMDYsMS4wNy4wNiwxLjg0djEyLjM2YzAsLjc2LS4wMiwxLjM3LS4wNiwxLjgzLS4wNC40NS0uMTEuOC0uMjMsMS4wMy0uMTEuMjMtLjI4LjM5LS41LjQ5LS4yMi4wOS0uNTIuMTYtLjg4LjIxbC0xLjI1LjE3Yy0uMDkuMDctLjE0LjE5LS4xNi4zNC0uMDIuMTYsMCwuMzEuMDQuNDcuMDQuMTYuMTEuMjguMjEuMzUsMS4wMS0uMDMsMS45NC0uMDYsMi43OS0uMDguODUtLjAyLDEuNjQtLjAyLDIuMzktLjAyaDQuMzljLjY4LDAsMS4zNiwwLDIuMDcsMCwuNywwLDEuNC4wMSwyLjA3LjAyLjY4LjAxLDEuMzEuMDIsMS44OS4wMy41OS4wMSwxLjEuMDMsMS41NC4wNC4xMS0uMjMuMjUtLjU2LjM5LS45Ny4xNC0uNDIuMjgtLjg5LjQyLTEuNDEuMTQtLjUxLjI2LTEuMDQuMzctMS41Ni4xLS41My4xOC0xLjAxLjIyLTEuNDUtLjA4LS4xMy0uMjEtLjIzLS4zNy0uMzEtLjE2LS4wNy0uMzMtLjA5LS40OS0uMDgtLjE2LjAxLS4yOS4wNy0uMzkuMTgtLjM4Ljc2LS43NCwxLjM5LTEuMDcsMS44OS0uMzIuNDktLjY0Ljg4LS45NywxLjE2LS4zMi4yOC0uNjYuNDktMS4wMi42Mi0uMzYuMTMtLjc3LjIxLTEuMjIuMjQtLjQ1LjAzLS45OC4wNC0xLjU3LjA0LS41OSwwLTEuMDktLjAyLTEuNDgtLjA1LS4zOS0uMDMtLjcyLS4wOC0uOTYtLjE2LS4yNS0uMDctLjQ0LS4xNS0uNTktLjI1LS4xNS0uMTEtLjI3LS4yMy0uMzgtLjM3LS4yMS0uMjctLjM2LS42Ni0uNDQtMS4xOS0uMDgtLjUzLS4xMy0xLjE5LS4xMi0xLjk3di0xMS42M1oiLz48cGF0aCBjbGFzcz0iZiIgZD0ibTYxLjM2LDEwMi4zMmMwLS43Ni4wMi0xLjM4LjA2LTEuODMuMDQtLjQ1LjExLS44LjIzLTEuMDQuMTEtLjIzLjI4LS40LjUtLjUuMjItLjA5LjUyLS4xNy44OS0uMjJsLjg1LS4xM2MuMDktLjA3LjE1LS4xOS4xOC0uMzUuMDMtLjE2LjAzLS4zMSwwLS40Ny0uMDMtLjE1LS4wOS0uMjctLjE4LS4zNC0uODIuMDMtMS42NC4wNS0yLjQ1LjA3LS44MS4wMi0xLjYyLjAzLTIuNC4wMy0xLjU3LDAtMy4yMS0uMDMtNC45Mi0uMS0uMTMuMDctLjIyLjE5LS4yNi4zNC0uMDUuMTYtLjA1LjMyLS4wMi40Ny4wMy4xNi4xMS4yOC4yMS4zNWwuOTUuMTNjLjM3LjA0LjY2LjExLjg5LjIxLjIyLjEuMzkuMjYuNS41LjEyLjI0LjE5LjU4LjIzLDEuMDRzLjA2LDEuMDcuMDUsMS44NHYxMi4zNmMwLC43Ni0uMDIsMS4zNy0uMDUsMS44My0uMDQuNDUtLjExLjgtLjIzLDEuMDMtLjExLjIzLS4yOC4zOS0uNS40OS0uMjIuMDktLjUyLjE2LS44OS4yMWwtMS4yNC4xN2MtLjA5LjA3LS4xNC4xOS0uMTYuMzQtLjAyLjE2LDAsLjMxLjA0LjQ3LjA0LjE2LjEyLjI4LjIxLjM1LDEuMDEtLjAzLDEuOTQtLjA2LDIuNzktLjA4Ljg1LS4wMiwxLjY0LS4wMiwyLjM5LS4wMmg0LjM5Yy42OCwwLDEuMzYsMCwyLjA3LDAsLjcsMCwxLjQuMDEsMi4wNy4wMi42OC4wMSwxLjMxLjAyLDEuODkuMDMuNTkuMDEsMS4xLjAzLDEuNTQuMDQuMTEtLjIzLjI1LS41Ni4zOS0uOTcuMTQtLjQyLjI4LS44OS40Mi0xLjQxLjE0LS41MS4yNi0xLjA0LjM3LTEuNTYuMS0uNTMuMTgtMS4wMS4yMi0xLjQ1LS4wOC0uMTMtLjIxLS4yMy0uMzctLjMxLS4xNi0uMDctLjMzLS4wOS0uNDktLjA4LS4xNi4wMS0uMy4wNy0uMzkuMTgtLjM4Ljc2LS43NCwxLjM5LTEuMDYsMS44OS0uMzIuNDktLjY0Ljg4LS45NywxLjE2LS4zMi4yOC0uNjYuNDktMS4wMi42Mi0uMzYuMTMtLjc3LjIxLTEuMjIuMjQtLjQ1LjAzLS45OC4wNC0xLjU3LjA0LS42LDAtMS4wOS0uMDItMS40OC0uMDUtLjM5LS4wMy0uNzItLjA4LS45Ni0uMTYtLjI1LS4wNy0uNDQtLjE1LS41OS0uMjUtLjE1LS4xMS0uMjctLjIzLS4zOC0uMzctLjIxLS4yNy0uMzYtLjY2LS40NC0xLjE5LS4wOC0uNTMtLjEzLTEuMTktLjEyLTEuOTd2LTExLjYzaDBaIi8+PHBhdGggY2xhc3M9ImYiIGQ9Im05NC41LDExOC43NGMtLjAzLS4xNi0uMDgtLjI3LS4xNS0uMzNsLTEuMjUtLjJjLS4zOS0uMDYtLjcyLS4yLS45Ni0uNDEtLjI0LS4yMi0uNDUtLjUzLS42My0uOTQtLjE4LS40MS0uMzgtLjk1LS42MS0xLjYxbC00LjQ2LTEzLjAzYy0uMjctLjc4LS41LTEuNDUtLjY5LTIuMDItLjE5LS41Ni0uMzQtMS4wNS0uNDctMS40NS0uMTMtLjQxLS4yMy0uNzctLjMyLTEuMDktLjA2LS4yNS0uMTUtLjQyLS4yNy0uNTItLjExLS4xLS4yOC0uMTUtLjQ5LS4xNC0uMDIsMC0uMS4wOS0uMjUuMjYtLjE1LjE3LS4zNi4zNy0uNjEuNi0uMjYuMjMtLjU2LjQ2LS45LjY3LS4zMy4yMS0uNy4zNy0xLjEuNDcuMDMuMzEsMCwuNjctLjEsMS4wNi0uMS4zOS0uMjUuODMtLjQ0LDEuMzUtLjE5LjUxLS40MSwxLjEyLS42NywxLjgxbC0yLjk4LDguMTFjLS4yOS43OS0uNTYsMS41MS0uOCwyLjE1LS4yNS42My0uNDcsMS4yMS0uNjgsMS43My0uMi41Mi0uNCwxLS41OCwxLjQ0LS4xOS40My0uMzguNzUtLjU5Ljk5LS4yMS4yMy0uNDMuMzktLjY3LjQ5LS4yNC4xLS40OC4xNi0uNzQuMTlsLS44OC4xYy0uMDguMDktLjEzLjIyLS4xNi4zOC0uMDIuMTUtLjAyLjMuMDIuNDUuMDQuMTUuMTEuMjYuMjQuMzMuNSwwLC45My0uMDEsMS4zLS4wMy4zNy0uMDIuNzEtLjAzLDEuMDQtLjA0LjMzLS4wMi42Ny0uMDMsMS4wNC0uMDMuNjguMDIsMS4zMy4wMywxLjk0LjA0LjYxLjAxLDEuMi4wMywxLjc3LjA2LjExLS4wNi4xNy0uMTcuMjEtLjMyLjAzLS4xNS4wMy0uMzEsMC0uNDgtLjAzLS4xNi0uMDgtLjI4LS4xNC0uMzdsLS45OC0uMTdjLS40Ni0uMDgtLjgtLjE3LTEuMDItLjI3LS4yMi0uMS0uMzMtLjE5LS4zMy0uMjksMC0uMTIuMDEtLjI3LjA0LS40NS4wMy0uMTcuMDktLjQyLjE5LS43NWwxLjI4LTMuODZjLjA2LS4yMS4xMy0uMzYuMTktLjQ1LjA3LS4wOS4xNy0uMTYuMzEtLjE4LjEzLS4wMy4zMy0uMDQuNTktLjAzaDMuOWMuMzgsMCwuNjcuMDEuODguMDQuMjEuMDIuMzcuMDguNDcuMTcuMS4wOS4xNy4yMi4yMi4zOWwuODgsMi44NmMuMi42MS4zNSwxLjEyLjQ2LDEuNTEuMTEuMzguMTYuNjQuMTYuNzUsMCwuMDctLjAyLjE0LS4wNi4yLS4wNC4wNy0uMTMuMTQtLjI2LjItLjEzLjA2LS4zMS4xMi0uNTYuMTZsLTEuMDUuMTdjLS4xMi4wOS0uMTkuMjItLjIyLjM4LS4wMy4xNS0uMDIuMy4wMy40NS4wNS4xNS4xNC4yNi4yNi4zMy41LS4wMi45OC0uMDQsMS40NS0uMDYuNDctLjAyLjk1LS4wMywxLjQzLS4wMy40OSwwLDEtLjAxLDEuNTQtLjAxLjg2LDAsMS43Mi4wMSwyLjU3LjAzLjg2LjAxLDEuNjguMDQsMi40Ny4wNy4xLS4wNy4xNi0uMTkuMTgtLjM1LjAyLS4xNi4wMi0uMzIsMC0uNDdabS0xMC40Ny04LjZjLS4xMy4wNC0uMzEuMDYtLjU2LjA2aC0zLjA4Yy0uMjcsMC0uNDctLjAyLS42MS0uMDYtLjE0LS4wNS0uMjEtLjEzLS4yMi0uMjgsMC0uMTUuMDQtLjM3LjE0LS42NmwuODItMi40OWMuMTctLjUxLjM0LTEuMDQuNTMtMS41Ny4xOC0uNTMuMzUtMS4wMi41MS0xLjQ2LjE2LS40NC4yOC0uOC4zNy0xLjA2LjEuMjQuMjIuNTguMzgsMS4wMS4xNS40My4zMS45LjQ4LDEuNDIuMTcuNTEuMzMsMS4wMS40OSwxLjVsLjg1LDIuNjljLjA5LjI4LjEyLjQ5LjExLjYzLS4wMS4xNC0uMDguMjMtLjIxLjI4WiIvPjxwYXRoIGNsYXNzPSJmIiBkPSJtMjI3LjI4LDExNC42OGMwLC43Ni0uMDIsMS4zOC0uMDUsMS44NC0uMDQuNDUtLjEyLjgtLjIzLDEuMDMtLjExLjIzLS4yOC40LS41LjQ5LS4yMi4wOS0uNTIuMTYtLjg5LjE5bC0xLjQ4LjE2Yy0uMDguMDctLjE0LjE5LS4xNy4zNC0uMDMuMTYtLjAzLjMxLDAsLjQ4LjAzLjE1LjA5LjI3LjE3LjM0Ljc3LS4wMiwxLjQ3LS4wNCwyLjEyLS4wNi42NS0uMDIsMS4yNi0uMDMsMS44Mi0uMDMuNTcsMCwxLjExLS4wMSwxLjYzLS4wMS43MywwLDEuNTMuMDEsMi4zOC4wMy44NS4wMSwxLjgxLjA0LDIuODcuMDcuMDgtLjA3LjEyLS4xOS4xNS0uMzQuMDMtLjE2LjAzLS4zMSwwLS40OC0uMDMtLjE1LS4wOC0uMjctLjE1LS4zNGwtMS4zMS0uMTZjLS4zNy0uMDUtLjY2LS4xMS0uODgtLjIxLS4yMi0uMDktLjM5LS4yNS0uNS0uNDktLjEyLS4yMy0uMTktLjU4LS4yMy0xLjAzLS4wNC0uNDYtLjA2LTEuMDctLjA1LTEuODN2LTE0LjY2YzAtLjI4LjAyLS41LjA1LS42NC4wNC0uMTQuMTMtLjIzLjI1LS4yNy4xMy0uMDQuMzItLjA2LjU4LS4wNmgxLjk3Yy42MSwwLDEuMTEuMDksMS41LjI4LjM5LjE4LjcxLjQ0Ljk1Ljc3LjI0LjMzLjQ0LjcyLjU5LDEuMTcuMTUuNDUuMy45NC40MywxLjQ3LjA2LjA5LjE4LjE0LjM1LjE2LjE3LjAyLjM0LDAsLjUxLS4wNC4xNy0uMDUuMjgtLjEyLjM1LS4yMi0uMDItLjQ4LS4wMi0uOTksMC0xLjUzLjAyLS41NC4wNS0xLjA4LjA5LTEuNjEuMDQtLjUzLjEtMS4wMi4xNy0xLjQ3LjA3LS40NS4xNC0uODEuMjItMS4xLS4wNC0uMDYtLjEtLjExLS4yLS4xNi0uMDktLjA1LS4xOS0uMDctLjI5LS4wOC0uMDksMC0uMTcsMC0uMjQuMDItLjA2LjAyLS4xMi4wNC0uMTkuMDgtLjA5LjIzLS4yMy4zOS0uNDIuNS0uMTkuMTEtLjQ4LjE3LS44Ny4yLS4zOS4wMy0uOTUuMDQtMS42Ni4wM2gtMTIuMTljLS42MiwwLTEuMS0uMDEtMS40Ni0uMDMtLjM1LS4wMi0uNjItLjA2LS43OS0uMTEtLjE3LS4wNS0uMjktLjEyLS4zNS0uMjEtLjA2LS4xLS4xMi0uMjEtLjE1LS4zNS0uMDctLjA1LS4xNC0uMDgtLjIyLS4xLS4wOC0uMDItLjE2LS4wMy0uMjQtLjAzcy0uMTYuMDItLjI0LjA1Yy0uMDguMDMtLjE1LjA3LS4yMi4xMi0uMDcuNDQtLjE1Ljk1LS4yMywxLjUzLS4wOC41OS0uMTksMS4yMy0uMzIsMS45Mi0uMTMuNy0uMzEsMS40My0uNTMsMi4yLjA3LjE0LjE3LjI1LjMyLjMyLjE0LjA2LjI5LjA5LjQ1LjA5LjE2LDAsLjMxLS4wNC40NC0uMTEuMjQtLjYxLjQ4LTEuMTUuNzItMS42MS4yNC0uNDcuNS0uODYuNzktMS4xNy4yOS0uMzIuNjQtLjU2LDEuMDUtLjczLjQxLS4xNi45Mi0uMjQsMS41MS0uMjRoMi4wM2MuMjYsMCwuNDQuMDIuNTUuMDcuMTEuMDUuMTguMTQuMjEuMjkuMDIuMTQuMDMuMzQuMDMuNjF2MTQuNjZoMFoiLz48cGF0aCBjbGFzcz0iZiIgZD0ibTEwNS42LDk4LjczYy40NC4wNy44MS4xOSwxLjExLjM2LjMuMTcuNTMuNDQuNjkuNzkuMTYuMzYuMjMuODUuMjMsMS40N3MwLDEuMjktLjAyLDIuMDRjLS4wMi43NS0uMDQsMS41My0uMDYsMi4zNC0uMDMuOC0uMDcsMS41OC0uMTEsMi4zMy0uMDcsMS4wNi0uMTIsMi4wNy0uMTcsMy4wMy0uMDUuOTYtLjEsMS44NC0uMTQsMi42NC0uMDQuNzktLjA5LDEuNDYtLjE1LDIuMDEtLjA0LjUxLS4xLjkyLS4xNywxLjIzLS4wNy4zMS0uMTcuNTQtLjMxLjcxLS4xNC4xNy0uMzMuMy0uNTguMzgtLjI1LjA5LS41OS4xNy0xLC4yNGwtLjU5LjFjLS4xLjA3LS4xNi4xOC0uMTkuMzQtLjAzLjE3LS4wMi4zMy4wMy41LjA1LjE2LjE1LjI3LjI5LjMyLjY2LS4wMywxLjMtLjA2LDEuOS0uMDcuNjEtLjAyLDEuMTgtLjAzLDEuNy0uMDMuNjMsMCwxLjI4LjAxLDEuOTUuMDMuNjcuMDEsMS4zMS4wNCwxLjkyLjA3LjA5LS4wNi4xNS0uMTcuMTktLjMyLjA0LS4xNS4wNS0uMzIuMDMtLjQ4LS4wMi0uMTYtLjA3LS4yOC0uMTYtLjM3bC0xLjI4LS4yYy0uNDMtLjA2LS43NS0uMTctLjk3LS4zMi0uMjItLjE2LS4zNy0uMzktLjQ0LS43MS0uMDctLjMxLS4xLS43NS0uMS0xLjMsMC0uNSwwLTEuMDcsMC0xLjcxLDAtLjYzLjAxLTEuMjkuMDItMS45NywwLS42OC4wMS0xLjM0LjAyLTIsMC0uNjUuMDEtMS4yNS4wMi0xLjguMDEtLjU3LjAyLTEuMTMuMDQtMS42OCwwLS41NC4wMy0xLjExLjA1LTEuNzEuMDMtLjU5LjA2LTEuMjUuMS0xLjk2aC4wN2MuMzEuNzMuNjcsMS41NCwxLjA4LDIuNDUuNDEuOTEuODUsMS44NywxLjMsMi44OC40NywxLjAxLjkzLDIuMDQsMS40LDMuMDguNDcsMS4wNS45MiwyLjA3LDEuMzYsMy4wNy40MywxLC44MiwxLjk1LDEuMTYsMi44My4zNS44OC42MywxLjY3Ljg1LDIuMzcuMS4wNy4yMy4xMi4zOS4xNS4xNi4wMy4zMS4wNS40Ni4wNS4xMywwLC4yNS0uMDIuMzctLjA3LjExLS4wNS4yMS0uMS4yOS0uMTcuNzMtMS44NywxLjQ5LTMuNzQsMi4yOS01LjU5LjgtMS44NSwxLjYyLTMuNjksMi40NS01LjUxLjgzLTEuODIsMS42NS0zLjYyLDIuNDYtNS4zOWguMDd2My43OWwuMDcsOC42NGMwLC41LDAsLjkxLS4wMiwxLjIzLS4wMi4zMy0uMDguNTgtLjE2Ljc2LS4wOS4xOC0uMjQuMzItLjQ1LjQxLS4yMS4xLS41LjE3LS44Ny4yMWwtLjk5LjEzYy0uMTEuMDgtLjE4LjItLjIxLjM3LS4wMy4xNi0uMDIuMzIuMDMuNDguMDUuMTUuMTQuMjYuMjcuMzIuNTMtLjAyLDEuMDctLjA0LDEuNjMtLjA2LjU2LS4wMiwxLjExLS4wMywxLjY2LS4wMy41NSwwLDEuMDctLjAxLDEuNTYtLjAxLjgsMCwxLjU2LjAxLDIuMy4wMy43NC4wMSwxLjQ4LjA0LDIuMjIuMDcuMTEtLjA1LjE5LS4xNS4yMi0uMy4wNC0uMTUuMDQtLjMxLjAyLS40OC0uMDMtLjE2LS4wOS0uMjktLjE4LS4zOWwtMS4wNS0uMTNjLS40Mi0uMDYtLjczLS4xOC0uOTMtLjM4LS4yMS0uMi0uMzQtLjQ3LS40Mi0uODItLjA3LS4zNi0uMTEtLjc4LS4xMy0xLjI5LS4wNC0uODMtLjA3LTEuNjYtLjEtMi40Ny0uMDMtLjgxLS4wNS0xLjY2LS4wNy0yLjUxLS4wMi0uODYtLjA0LTEuNzctLjA1LTIuNzQtLjAyLS45Ni0uMDItMi4wMi0uMDMtMy4xNSwwLTEuMTQtLjAxLTIuMzktLjAxLTMuNzUsMC0uNTguMDctMS4wMy4yMi0xLjM1LjE1LS4zMi4zNy0uNTYuNjctLjcxLjMtLjE1LjY3LS4yNiwxLjEyLS4zM2wuOTUtLjE3Yy4wOS0uMTIuMTUtLjI1LjE3LS40LjAzLS4xNi4wMi0uMy0uMDItLjQ0LS4wNC0uMTQtLjEzLS4yNC0uMjUtLjMxLS40LjAyLS44Mi4wNC0xLjI2LjA1LS40NC4wMi0uODguMDMtMS4zMS4wMy0uNDMsMC0uODMuMDEtMS4yLjAxLS4zMiwwLS42MywwLS45NCwwLS4zMSwwLS42NCwwLTEuMDEtLjAyLS4zNy0uMDEtLjgtLjA0LTEuMy0uMDgtLjE3LjcxLS4zNywxLjM3LS41NywxLjk4LS4yLjYxLS40MywxLjIyLS42NywxLjgzLS4yNS42LS41MiwxLjI1LS44MywxLjkzLS4zLjY4LS42NSwxLjQ1LTEuMDUsMi4zbC0xLjY3LDMuNjZjLS4zLjY1LS41NSwxLjIxLS43OCwxLjY4LS4yMi40Ni0uNDIuODctLjU5LDEuMjEtLjE3LjM0LS4zMy42NC0uNDcuOS0uMTItLjIyLS4yNy0uNDktLjQ1LS44Mi0uMTktLjMzLS4zOC0uNjctLjU3LTEuMDQtLjItLjM2LS4zOC0uNy0uNTUtMS4wMS0uMTctLjMxLS4yOS0uNTUtLjM2LS43M2wtMi4xNi00LjY5Yy0uNDktMS4wMy0uOTItMS45Ny0xLjMxLTIuOC0uMzktLjgzLS43LTEuNjEtLjkzLTIuMzItLjIzLS43Mi0uMzQtMS40MS0uMzUtMi4wOS0uNTguMDUtMS4xMy4wOC0xLjY0LjA5LS41MS4wMS0xLjAzLjAxLTEuNTcuMDEtLjgsMC0xLjU2LDAtMi4yNS0uMDMtLjY5LS4wMi0xLjMyLS4wNC0xLjg4LS4wNy0uMTIuMDQtLjIuMTQtLjI1LjI5LS4wNC4xNS0uMDUuMzEtLjAyLjQ4LjAzLjE3LjA4LjMuMTcuNGwuNzIuMTNaIi8+PHBhdGggY2xhc3M9ImYiIGQ9Im0xNTUuNDgsMTE4Ljc0Yy0uMDMtLjE2LS4wOC0uMjctLjE1LS4zM2wtMS4yNS0uMmMtLjM5LS4wNi0uNzItLjItLjk2LS40MS0uMjQtLjIyLS40NS0uNTMtLjYzLS45NC0uMTgtLjQxLS4zOC0uOTUtLjYxLTEuNjFsLTQuNDYtMTMuMDNjLS4yNy0uNzgtLjUtMS40NS0uNjktMi4wMi0uMTktLjU2LS4zNC0xLjA1LS40Ny0xLjQ1LS4xMy0uNDEtLjIzLS43Ny0uMzItMS4wOC0uMDYtLjI1LS4xNS0uNDItLjI3LS41Mi0uMTEtLjEtLjI4LS4xNS0uNDktLjE0LS4wMiwwLS4xLjA5LS4yNS4yNi0uMTUuMTctLjM2LjM3LS42MS42LS4yNi4yMy0uNTYuNDYtLjkuNjctLjMzLjIxLS43LjM2LTEuMS40Ni4wMy4zMiwwLC42Ny0uMSwxLjA2LS4xLjM5LS4yNS44NC0uNDQsMS4zNS0uMTkuNTItLjQyLDEuMTItLjY3LDEuODFsLTIuOTgsOC4xMWMtLjI5Ljc5LS41NiwxLjUxLS44LDIuMTUtLjI1LjYzLS40NywxLjIxLS42OCwxLjczLS4yLjUyLS40LDEtLjU4LDEuNDQtLjE5LjQzLS4zOC43NS0uNTkuOTktLjIxLjIzLS40My4zOS0uNjcuNDktLjIzLjEtLjQ4LjE2LS43NC4xOWwtLjg4LjFjLS4wOC4wOS0uMTMuMjItLjE2LjM4LS4wMi4xNi0uMDIuMy4wMi40NS4wNC4xNS4xMi4yNi4yNC4zMy41LDAsLjkzLS4wMSwxLjMtLjAzLjM3LS4wMi43MS0uMDMsMS4wNC0uMDQuMzMtLjAyLjY3LS4wMywxLjA0LS4wMy42OC4wMiwxLjMzLjAzLDEuOTQuMDQuNjEuMDEsMS4yLjAzLDEuNzcuMDYuMTEtLjA2LjE3LS4xNy4yMS0uMzIuMDMtLjE1LjAzLS4zMiwwLS40OC0uMDMtLjE2LS4wOC0uMjgtLjE0LS4zN2wtLjk4LS4xNmMtLjQ2LS4wOC0uOC0uMTctMS4wMS0uMjctLjIyLS4xLS4zMy0uMi0uMzMtLjI5LDAtLjEyLjAxLS4yNy4wNC0uNDUuMDMtLjE3LjA5LS40Mi4xOS0uNzVsMS4yOC0zLjg1Yy4wNi0uMi4xMy0uMzYuMTktLjQ1LjA3LS4wOS4xNy0uMTYuMzEtLjE4LjEzLS4wMy4zMy0uMDQuNTgtLjAzaDMuOWMuMzgsMCwuNjcuMDEuODguMDQuMjEuMDIuMzcuMDguNDcuMTcuMS4wOS4xNy4yMi4yMi4zOWwuODgsMi44NmMuMi42Mi4zNSwxLjEyLjQ2LDEuNTEuMTEuMzguMTcuNjQuMTcuNzUsMCwuMDctLjAyLjE0LS4wNi4yLS4wNC4wNy0uMTMuMTQtLjI2LjItLjEyLjA2LS4zMS4xMi0uNTYuMTZsLTEuMDUuMTZjLS4xMi4wOS0uMTkuMjItLjIyLjM4LS4wMy4xNi0uMDIuMy4wMy40NS4wNS4xNS4xNC4yNi4yNi4zMy41LS4wMi45OC0uMDQsMS40NS0uMDYuNDctLjAyLjk1LS4wMywxLjQzLS4wMy40OSwwLDEtLjAxLDEuNTQtLjAxLjg2LDAsMS43MS4wMSwyLjU3LjAzLjg2LjAxLDEuNjguMDQsMi40Ny4wNy4xLS4wNy4xNi0uMTkuMTktLjM1LjAyLS4xNi4wMi0uMzIsMC0uNDhabS0xMC40Ny04LjZjLS4xMy4wNC0uMzEuMDYtLjU2LjA1aC0zLjA4Yy0uMjcsMC0uNDctLjAyLS42LS4wNi0uMTQtLjA0LS4yMS0uMTMtLjIyLS4yOCwwLS4xNC4wNC0uMzcuMTQtLjY2bC44Mi0yLjQ5Yy4xNy0uNTEuMzQtMS4wNC41Mi0xLjU3LjE5LS41My4zNi0xLjAyLjUyLTEuNDYuMTYtLjQ0LjI4LS44LjM3LTEuMDYuMS4yNC4yMi41OC4zOCwxLjAxLjE1LjQzLjMxLjkuNDgsMS40Mi4xNy41MS4zMywxLjAxLjQ5LDEuNWwuODUsMi42OWMuMDkuMjguMTMuNDkuMTIuNjMtLjAxLjE0LS4wOC4yMy0uMjEuMjhaIi8+PHBhdGggY2xhc3M9ImYiIGQ9Im0xNzcuMzksMTE4Ljc2Yy0uMDQtLjExLS4xLS4xOS0uMi0uMjYtLjI1LS4wMS0uNTgtLjA4LS45Ni0uMjItLjM5LS4xMy0uOC0uMzctMS4yMy0uNzEtLjUyLS40NS0xLjAzLTEuMDQtMS41My0xLjc3LS41MS0uNzMtMS4wNC0xLjYzLTEuNjItMi43LS41Ny0xLjA3LTEuMjEtMi4zNS0xLjkzLTMuODMtLjA5LS4xOC0uMTItLjMzLS4xMS0uNDQuMDItLjExLjExLS4yMS4yNy0uMjkuMzgtLjE5Ljc4LS40MiwxLjE4LS42OS40LS4yNy43OC0uNiwxLjEyLS45OS4zNC0uMzguNjItLjg1Ljg0LTEuNC4yMi0uNTQuMzMtMS4xOC4zMy0xLjkyLDAtMS4wNi0uMjUtMi4wMS0uNzMtMi44NC0uNDktLjgyLTEuMjEtMS41Mi0yLjE2LTIuMDgtLjQyLS4yNS0uOTUtLjQ3LTEuNi0uNjUtLjY0LS4xOC0xLjM4LS4zMS0yLjItLjQxLS44Mi0uMDktMS42OS0uMTQtMi42My0uMTQtMS4wMywwLTIuMDIuMDEtMi45NS4wNC0uOTMuMDMtMS44Mi4wNi0yLjY4LjExLS44NS4wNC0xLjY5LjA5LTIuNTEuMTUtLjEzLjA2LS4yMi4xOC0uMjYuMzQtLjA1LjE2LS4wNi4zMi0uMDIuNDkuMDMuMTYuMS4yNy4yMS4zNGwuODkuMTNjLjM0LjA1LjYxLjEyLjgxLjIyLjIuMTEuMzQuMjkuNDMuNTUuMDkuMjYuMTUuNjQuMTcsMS4xMy4wMy41LjA0LDEuMTYuMDMsMS45OHYxMS43NmgwYzAsLjc2LS4wMiwxLjM2LS4wNSwxLjgtLjA0LjQ1LS4xMi43OS0uMjMsMS4wMi0uMTEuMjMtLjI4LjM5LS41LjQ5LS4yMi4xLS41Mi4xOC0uODguMjRsLS44OC4xNmMtLjA5LjA2LS4xNS4xNy0uMTcuMzMtLjAzLjE2LS4wMy4zMiwwLC40OC4wMy4xNi4wOS4yOC4xNy4zNS41Ny0uMDIsMS4xMS0uMDQsMS42My0uMDYuNTItLjAyLDEuMDQtLjAzLDEuNTYtLjAzLjUyLDAsMS4wNS0uMDEsMS41OS0uMDEuNzgsMCwxLjU2LjAxLDIuMzUuMDMuNzguMDEsMS42MS4wNCwyLjQ3LjA3LjA4LS4wNy4xMi0uMTkuMTUtLjM1LjAzLS4xNi4wMy0uMzIsMC0uNDgtLjAzLS4xNi0uMDgtLjI3LS4xNS0uMzNsLS44OC0uMTZjLS4zNy0uMDYtLjY2LS4xNC0uODgtLjI0LS4yMi0uMS0uMzktLjI3LS41MS0uNDktLjExLS4yMy0uMTktLjU3LS4yMy0xLjAyLS4wNC0uNDUtLjA2LTEuMDUtLjA1LTEuOHYtNC4wOWMwLS4yMiwwLS4zOC4wNi0uNDkuMDQtLjEuMTUtLjE3LjMzLS4yMS4xOC0uMDMuNDUtLjA0LjgzLS4wNC40LDAsLjc1LjA3LDEuMDMuMjQuMjguMTcuNTIuNDguNzEuOTIuMzcuODcuNzYsMS43MywxLjE3LDIuNTguNC44NC44NywxLjcsMS4zOSwyLjU4LjQ3LjgsMS4wMiwxLjQ1LDEuNjIsMS45Ny42LjUyLDEuMjkuOSwyLjA3LDEuMTUuNzguMjUsMS42Ny4zNywyLjY3LjM3LjM0LDAsLjY4LDAsMS0uMDMuMzMtLjAyLjY0LS4wNC45MS0uMDkuMjctLjA0LjUtLjEuNjgtLjE4LjA1LS4wNy4wOS0uMTYuMS0uMjguMDItLjExLDAtLjIyLS4wMy0uMzNabS05LTEzLjJjLS4xMi40Ni0uMjcuODUtLjQ1LDEuMTYtLjE3LjMyLS4zNi41Ni0uNTUuNzUtLjMuMzItLjY1LjU1LTEuMDQuNy0uMzkuMTUtLjg3LjIzLTEuNDUuMjMtLjQ4LDAtLjg2LS4wMS0xLjEzLS4wMy0uMjgtLjAzLS40OC0uMDgtLjYxLS4xNi0uMTMtLjA4LS4yMS0uMjEtLjI1LS4zOC0uMDMtLjE3LS4wNS0uNC0uMDQtLjY5di02LjQ4aDBjMC0uNTMuMDEtLjkxLjA3LTEuMTUuMDUtLjI0LjE4LS4zOS4zOC0uNDYuMi0uMDcuNTItLjA5Ljk2LS4wOC44NiwwLDEuNjEuMjEsMi4yNS42MS42NC40LDEuMTQuOTcsMS41LDEuNy4zNi43My41NCwxLjYuNTUsMi42LDAsLjY1LS4wNywxLjIxLS4xOCwxLjY4WiIvPjxwYXRoIGNsYXNzPSJmIiBkPSJtMTg1LjA5LDEwMi4zMmMwLS43Ni4wMi0xLjM4LjA1LTEuODQuMDQtLjQ2LjEyLS44LjIzLTEuMDQuMTEtLjI0LjI4LS40LjUtLjUuMjItLjEuNTItLjE3Ljg4LS4yMWwuOTItLjEzYy4xLS4wNy4xNi0uMTkuMi0uMzUuMDMtLjE2LjAzLS4zMSwwLS40Ny0uMDMtLjE1LS4xLS4yNy0uMi0uMzQtLjg3LjAzLTEuNzIuMDUtMi41NC4wNy0uODIuMDItMS42My4wMy0yLjQxLjAzLTEuNjQsMC0zLjI4LS4wMy00LjkyLS4xLS4xMi4wNy0uMi4xOS0uMjQuMzQtLjA0LjE2LS4wNC4zMiwwLC40Ny4wNC4xNi4xMi4yOC4yNC4zNWwuOTIuMTNjLjM3LjA0LjY2LjExLjg4LjIxLjIyLjA5LjM5LjI2LjUuNS4xMS4yNC4xOS41OC4yMywxLjA0LjA0LjQ2LjA2LDEuMDguMDUsMS44NHYxMi4zNmMwLC43Ni0uMDIsMS4zOC0uMDUsMS44NC0uMDQuNDUtLjEyLjgtLjIzLDEuMDQtLjEyLjIzLS4yOC40LS41LjUtLjIyLjEtLjUyLjE3LS44OC4yMWwtLjkyLjEzYy0uMDkuMDctLjE1LjE5LS4xOC4zNC0uMDMuMTYtLjAzLjMxLDAsLjQ4LjAzLjE1LjA5LjI3LjE4LjM0Ljg3LS4wMywxLjczLS4wNiwyLjU1LS4wNy44My0uMDIsMS42Mi0uMDMsMi4zNi0uMDMuNzksMCwxLjU5LjAxLDIuNDEuMDMuODIuMDEsMS42Ny4wNCwyLjU0LjA3LjA5LS4wNy4xNS0uMTkuMTgtLjM0LjAzLS4xNi4wMy0uMzEsMC0uNDctLjAzLS4xNS0uMDktLjI4LS4xOC0uMzZsLS45Mi0uMTNjLS4zNy0uMDQtLjY2LS4xMS0uODgtLjIxLS4yMi0uMDktLjM5LS4yNy0uNS0uNS0uMTItLjI0LS4xOS0uNTktLjIzLTEuMDQtLjA0LS40Ni0uMDYtMS4wOC0uMDUtMS44NHYtMy40OWMwLS41OSwwLTEuMDUuMDQtMS4zOC4wMy0uMzMuMS0uNTYuMjEtLjY5LjEyLS4xMy4zLS4xOS41NC0uMTkuMjQsMCwuNDcuMDkuNjkuMjcuMjMuMTkuNDkuNDcuNzYuODYuMjguMzkuNjEuODksMSwxLjVsMS43NCwyLjY5Yy4wOS4xMy4yMi4zNC40MS42My4xOC4yOS4zOC41OS41OS45Mi4yMS4zMy40LjYyLjU3Ljg4LjE3LjI3LjI4LjQ0LjMzLjUyLjEuMTUuMTcuMjguMjEuMzkuMDQuMTIuMDYuMi4wNi4yN3MtLjA1LjEzLS4xNC4xOGMtLjEuMDUtLjIzLjExLS40MS4xNmwtLjgyLjJjLS4xMi4wOC0uMi4yLS4yNC4zNi0uMDQuMTctLjAzLjMzLjAyLjQ5LjA1LjE2LjE0LjI2LjI4LjMyLjkxLS4wMywxLjc5LS4wNiwyLjYzLS4wNy44NS0uMDIsMS42OC0uMDMsMi41MS0uMDMsMS41MSwwLDMuMDguMDMsNC43Mi4xLjEtLjA2LjE2LS4xNy4yLS4zMS4wMy0uMTQuMDQtLjI5LjAyLS40NS0uMDItLjE2LS4wNi0uMjktLjEzLS40bC0xLjA1LS4xNmMtLjMtLjA0LS41OC0uMTEtLjg0LS4yLS4yNi0uMDktLjUxLS4yNC0uNzYtLjQ2LS4yNi0uMjEtLjUzLS41MS0uODItLjkxLS43NC0xLTEuNDUtMi4wMS0yLjEzLTMuMDItLjY4LTEuMDEtMS4zMi0yLTEuOTQtMi45Ni0uNjEtLjk2LTEuMTktMS44NS0xLjc0LTIuNjktLjMyLS40OS0uNTctLjg4LS43NC0xLjE2LS4xNy0uMjgtLjI5LS40OS0uMzUtLjYyLS4wNi0uMTMtLjA5LS4yMy0uMDktLjI4LDAtLjA3LjAzLS4xNy4wOS0uMjkuMDYtLjEzLjE4LS4yOS4zMy0uNDdsMS41MS0xLjczYy43LS44MiwxLjM0LTEuNTEsMS45MS0yLjA4LjU3LS41NywxLjA5LTEuMDMsMS41Ny0xLjM4LjQ4LS4zNi45NC0uNjIsMS4zNy0uNzkuMzUtLjE1Ljc2LS4yNywxLjI0LS4zNi40Ny0uMDksMS0uMTgsMS41OC0uMjQuMDktLjA5LjE0LS4yMy4xNi0uMzkuMDItLjE2LDAtLjMyLS4wNS0uNDctLjA1LS4xNS0uMTQtLjI1LS4yNy0uMy0uNjYuMDMtMS4zNC4wNS0yLjAyLjA3LS42OC4wMi0xLjMzLjAzLTEuOTQuMDMtLjU4LDAtMS4yLDAtMS44NS0uMDMtLjY1LS4wMi0xLjM5LS4wNC0yLjIyLS4wNy0uMTQuMDUtLjI1LjE1LS4zMS4zMS0uMDYuMTUtLjA3LjMxLS4wNC40OC4wMy4xNi4xLjI5LjIyLjM4bDEuMTUuMmMuMjEuMDQuMzUuMS40NC4xOS4wOC4wOS4xMi4xNy4xMi4yNCwwLC4wNy0uMDMuMTctLjEuMzItLjA3LjE0LS4xOC4zMy0uMzIuNTQtLjM1LjUzLS43OCwxLjA5LTEuMjksMS43MS0uNTEuNjEtMS4wNSwxLjI1LTEuNjQsMS45MS0uNTguNjYtMS4xNywxLjMxLTEuNzUsMS45Ny0uMTQuMTYtLjMzLjM1LS41NS41Ny0uMjIuMjEtLjQ2LjQzLS43MS42NC0uMjUuMi0uNS4zOC0uNzQuNTItLjI0LjEzLS40NS4yLS42Mi4yMS0uMTMsMC0uMjQtLjAyLS4zMy0uMDgtLjA5LS4wNi0uMTUtLjE2LS4yLS4zNC0uMDQtLjE4LS4wNy0uNDUtLjA3LS44MXYtNC4wNmgwWiIvPjxwYXRoIGNsYXNzPSJmIiBkPSJtMjA5LjI0LDEwMC4zNnY1LjgyYzAsLjMxLjAxLjUzLjA0LjY3LjAzLjE0LjExLjI0LjI0LjI4LjEzLjA0LjM0LjA2LjYzLjA1aDIuMjZjLjU2LDAsMS0uMDMsMS4zMi0uMTIuMzEtLjA4LjU1LS4yNi43Mi0uNTIuMTYtLjI3LjMtLjY2LjM5LTEuMTlsLjE2LS44M2MuMDktLjA5LjIxLS4xNS4zOC0uMTguMTctLjAzLjMzLS4wMi41LjAxLjE2LjAzLjI3LjEuMzMuMi0uMDMuNTMtLjA1LDEuMS0uMDcsMS42OC0uMDIuNTktLjAzLDEuMjEtLjAzLDEuODRzLjAxLDEuMjUuMDMsMS44M2MuMDIuNTkuMDQsMS4xNi4wNywxLjY5LS4wNi4xLS4xNy4xNy0uMzQuMi0uMTYuMDQtLjMyLjA0LS40OS4wMi0uMTctLjAzLS4zLS4wOS0uMzgtLjE5bC0uMTYtLjgzYy0uMS0uNTMtLjIzLS45My0uMzktMS4xOS0uMTYtLjI3LS40LS40NS0uNzItLjU0LS4zMS0uMDktLjc1LS4xMy0xLjMyLS4xM2gtMi4yNmMtLjI5LDAtLjUuMDEtLjYzLjA1LS4xMy4wNC0uMjEuMTMtLjI0LjI4LS4wMy4xNC0uMDUuMzgtLjA0LjcxdjMuOTVjMCwuNzcuMDMsMS40MS4xMSwxLjk0LjA4LjUzLjIxLjk0LjQxLDEuMjIuMS4xNS4yMy4yOC4zOC4zOS4xNS4xMS4zNS4yLjYuMjcuMjUuMDcuNTcuMTIuOTcuMTYuNC4wMy44OS4wNSwxLjQ5LjA1LjU3LDAsMS4wOC0uMDEsMS41My0uMDQuNDUtLjAzLjg1LS4xMSwxLjIyLS4yNC4zNy0uMTIuNzEtLjMyLDEuMDQtLjYuMzMtLjI4LjY1LS42NS45Ny0xLjE0LjMyLS40OC42Ni0xLjEsMS4wMi0xLjg0LjA5LS4xMi4yMy0uMTkuNDEtLjIxLjE3LS4wMi4zNCwwLC40OS4wOC4xNi4wNi4yNy4xNi4zMi4zLS4wMy40NC0uMS45Mi0uMjEsMS40My0uMS41Mi0uMjIsMS4wMy0uMzYsMS41My0uMTQuNTEtLjI4Ljk3LS40MywxLjM5LS4xNC40MS0uMjcuNzMtLjM5Ljk2LS40NC0uMDItLjk1LS4wMy0xLjUzLS4wNC0uNTktLjAxLTEuMjItLjAyLTEuOS0uMDMtLjY3LDAtMS4zNi0uMDEtMi4wNy0uMDItLjcxLDAtMS4zOSwwLTIuMDcsMGgtNC4yNmMtLjUyLDAtMS4wNiwwLTEuNjIuMDEtLjU1LDAtMS4xNi4wMi0xLjgxLjAzLS42Ni4wMi0xLjM5LjAzLTIuMjEuMDYtLjA5LS4wNy0uMTUtLjE5LS4xNy0uMzUtLjAzLS4xNi0uMDMtLjMyLDAtLjQ4LjAzLS4xNi4wOS0uMjcuMTctLjMzbDEuNTQtLjIzYy4zNy0uMDUuNjYtLjEyLjg4LS4yMS4yMi0uMDkuMzktLjI1LjUtLjQ4LjEyLS4yMi4xOS0uNTUuMjMtMSwuMDQtLjQ0LjA2LTEuMDQuMDUtMS44di0xMi40YzAtLjc1LS4wMi0xLjM1LS4wNS0xLjc4LS4wNC0uNDQtLjExLS43OC0uMjMtMS0uMTEtLjIyLS4yOC0uMzktLjUtLjQ5LS4yMi0uMS0uNTItLjE4LS44OC0uMjVsLS44Mi0uMTdjLS4xLS4wNy0uMTYtLjE5LS4xOS0uMzUtLjAzLS4xNi0uMDItLjMxLjAyLS40Ny4wNC0uMTUuMTItLjI3LjIzLS4zNC43Ny4wMywxLjU2LjA1LDIuMzUuMDcuNzkuMDIsMS41OC4wMywyLjM3LjAzaDYuOTVjLjcsMCwxLjM2LDAsMS45OC0uMDEuNjEsMCwxLjEzLS4wMiwxLjU1LS4wMy40My0uMDIuNzEtLjAzLjg2LS4wNSwwLC4xNC4wMy4zOC4wNi43MS4wMy4zNC4wNi43NS4xLDEuMjIuMDQuNDguMDkuOTkuMTMsMS41NS4wNC41NS4wOSwxLjEuMTMsMS42Ny0uMDUuMTItLjE1LjIxLS4zLjI2LS4xNS4wNS0uMzEuMDctLjQ4LjA1LS4xNy0uMDItLjMyLS4wOC0uNDMtLjE4LS4xOC0uNTktLjM4LTEuMTEtLjYtMS41Ny0uMjItLjQ3LS40My0uODItLjY1LTEuMDUtLjMxLS4zMi0uNzItLjU3LTEuMjMtLjc1LS41Mi0uMTgtMS4xOC0uMjgtMS45OC0uMjhoLTIuNjJjLS4zNSwwLS42MS4wMS0uNzYuMDYtLjE1LjA1LS4yNS4xNy0uMjguMzUtLjAzLjE5LS4wNC40OC0uMDQuODloMFoiLz48cGF0aCBpZD0iZCIgY2xhc3M9ImYiIGQ9Im0xMzIuNDMsMGMtNi4zNiwwLTEwLjc0LDQuMDgtMTMuNDYsOS43NGwtMTcuODYsMzguMTktLjAyLS4wNnYuMDJzLS4wMi0uMDItLjAyLS4wMmwtLjAzLjA2LTE3Ljg2LTM4LjE5QzgwLjQ3LDQuMDgsNzYuMDksMCw2OS43MywwaC0yMi41NGMtLjgyLDAtMS40OS42OC0xLjQ5LDEuNTFzLjY3LDEuNTEsMS40OSwxLjUxaDEuNDljMy4yNC4wOSw2LDEuNjksOC4zNiw2LjcxbDMwLjc5LDY1LjY0Yy0xLjI0LDEuNDktMi44NSwyLjM3LTUuNjIsMi42MWgtMy4xN2MtLjgyLDAtMS40OS42OC0xLjQ5LDEuNTFzLjY3LDEuNTIsMS40OSwxLjUyaDIzLjY1YzcuNDIuMDQsMTIuMTQtNi42LDE0Ljk2LTEyLjYzbDI3LjQ2LTU4LjY1YzIuMzUtNS4wMyw1LjEyLTYuNjIsOC4zNi02LjcxaDEuNDhjLjgyLDAsMS40OS0uNjgsMS40OS0xLjUxUzE1NS43OSwwLDE1NC45NywwaC0yMi41NFoiLz48cGF0aCBjbGFzcz0iZSIgZD0ibTE2OS4xNCwwYy02LjM3LDAtMTAuNzQsMy4yNC0xMy40NSw4LjkxbC0zMC4yLDYxLjI1Yy0yLjM3LDQuODItMy41OCw3LjgzLTkuNDQsNy44My0xLjk3LDAtMS45NywzLjAyLDAsMy4wM2gzNy45M2MxOS40Ni4wNSwzMC42OS0xMS42NCwzMi42MS0yNS44Ny41OS00LjM1LjEtNS43NS0zLjkzLTIuMjItNi43Niw1LjkzLTE1LjY0LDEwLjM4LTIxLjM1LDEwLjgzLTIuNzUuMjEtMS44OC0xLjYxLTEuMTctMy4xMWwyMy44NC01MC45MWMxLjg1LTMuOTYsNC4zOC02LjcxLDguODUtNi43MSwxLjk3LDAsMS45Ny0zLjAxLDAtMy4wM2gtMjMuNjhaIi8+PHBhdGggY2xhc3M9ImUiIGQ9Im0xMDMuMjEsMGM2LjcxLDAsMTIuMTUsNS41MiwxMi4xNSwxMi4zMXMtNS40NCwxMi4zMi0xMi4xNSwxMi4zMi0xMi4xNS01LjUyLTEyLjE1LTEyLjMyUzk2LjUsMCwxMDMuMjEsMGgwWiIvPjwvZz48L3N2Zz4=';
     const CATALOG_KEY = SHEET_ID + ':' + SHEET_TAB_ID;
     const CATALOG_PAGE_SIZE = 10000;
+    const ITEMS_PER_SHEET = 15;
     const BARCODE_SCRIPT = 'https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js';
     const CAMERA_SCRIPT = 'https://unpkg.com/@zxing/browser@0.1.5';
     const barcodePattern = /^[A-Za-z0-9._+\/-]{1,64}$/;
@@ -870,44 +1003,87 @@
       return date.getUTCDate() + ' ' + months[date.getUTCMonth()] + ' ' + (date.getUTCFullYear() + 543);
     }
 
+    const englishDate = new Intl.DateTimeFormat('en-GB', {
+      calendar: 'gregory', timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'
+    });
+
+    function englishLine(text) {
+      const line = element('span', text);
+      line.lang = 'en';
+      return line;
+    }
+
     function notesBlock() {
       const dates = products.map(item => normalizedDate(item.expiryDate)).filter(Boolean).sort((a, b) => a - b);
       const block = element('div', undefined, 'notes');
+      const packingDate = todayInBangkok();
       const returnDate = normalizedDate(returnInput.value);
       const returnText = returnDate ? ' ภายในวันที่ ' + dateTextThai(returnDate) : '';
-      block.append(
-        element('p', 'วันที่ผลิต/บรรจุ ' + formatDate(todayInBangkok(), true) + ' (พ.ศ.)'),
-        element('p', 'วันหมดอายุที่เร็วที่สุด ' + (dates[0] ? formatDate(dates[0]) + ' (ค.ศ.)' : '–')),
-        element('p', 'สินค้าในกระเช้ามีอายุไม่เท่ากัน และราคาสินค้าอาจเปลี่ยนแปลงตามโปรโมชั่นที่หน้าร้าน'),
-        element('p', 'หากผู้บริโภคไม่พึงพอใจในคุณภาพสินค้า สามารถนำมาเปลี่ยนหรือคืนได้ ณ สาขาที่สั่งซื้อ' + returnText, 'return-note')
+      const englishDeadline = returnDate ? ' by ' + englishDate.format(returnDate) : '';
+      const dateGrid = element('div', undefined, 'label-dates');
+      const packed = element('p');
+      packed.append(
+        element('span', 'วันที่ผลิต/บรรจุ'),
+        element('strong', formatDate(packingDate, true) + ' (พ.ศ.)'),
+        englishLine('Production/packing date · ' + englishDate.format(packingDate))
       );
+      const earliest = element('p');
+      earliest.append(
+        element('span', 'วันหมดอายุที่เร็วที่สุด'),
+        element('strong', dates[0] ? formatDate(dates[0]) + ' (ค.ศ.)' : '–'),
+        englishLine('Earliest expiry date · ' + (dates[0] ? englishDate.format(dates[0]) : '–'))
+      );
+      dateGrid.append(packed, earliest);
+      const productNote = element('p', 'สินค้าในกระเช้ามีอายุไม่เท่ากัน และราคาสินค้าอาจเปลี่ยนแปลงตามโปรโมชั่นที่หน้าร้าน');
+      productNote.append(englishLine('Expiry dates vary by item. Prices may change with in-store promotions.'));
+      const returnNote = element('p', 'หากผู้บริโภคไม่พึงพอใจในคุณภาพสินค้า สามารถนำมาเปลี่ยนหรือคืนได้ ณ สาขาที่สั่งซื้อ' + returnText, 'return-note');
+      returnNote.append(
+        englishLine('If you are unhappy with an item’s quality, you may return or exchange it' + englishDeadline + ' at the branch where you placed your order.')
+      );
+      block.append(dateGrid, productNote, returnNote);
       return block;
     }
 
     function makeLabel(withBarcode) {
-      const label = element('article', undefined, 'label');
-      const header = element('div', undefined, 'label-head');
-      header.append(element('h2', hamperInput.value.trim() || 'กระเช้าปีใหม่ 2026'), renderBrand());
-      const table = element('table');
-      const thead = table.createTHead();
-      const heading = thead.insertRow();
-      const columns = withBarcode
-        ? [['ชื่อสินค้า', ''], ['บาร์โค้ด', 'label-barcode center']]
-        : [['ลำดับ', 'label-number'], ['ชื่อสินค้า', ''], ['จำนวน', 'label-qty center'], ['ราคา', 'label-price right'], ['หมดอายุ', 'label-expiry']];
-      for (const [name, style] of columns) {
-        const th = element('th', name, style);
-        th.scope = 'col';
-        heading.append(th);
+      const label = element('article', undefined, withBarcode ? 'label for-scanning' : 'label');
+      const header = element('header', undefined, 'label-head');
+      const brandline = element('div', undefined, 'label-brandline');
+      brandline.append(renderBrand(), element('span', withBarcode ? 'บาร์โค้ดสินค้า' : 'รายการสินค้าในกระเช้า', 'label-kind'));
+      header.append(brandline, element('h2', hamperInput.value.trim() || 'กระเช้าปีใหม่ 2026'));
+      const list = element('div', undefined, 'label-body');
+      let body;
+      if (withBarcode) {
+        body = element('ol', undefined, 'barcode-grid');
+        list.append(body);
+      } else {
+        const table = element('table');
+        const heading = table.createTHead().insertRow();
+        const columns = [['ลำดับ', 'label-number'], ['ชื่อสินค้า', ''], ['จำนวน', 'label-qty center'],
+          ['ราคา', 'label-price right'], ['หมดอายุ', 'label-expiry']];
+        for (const [name, style] of columns) {
+          const th = element('th', name, style);
+          th.scope = 'col';
+          heading.append(th);
+        }
+        body = table.createTBody();
+        list.append(table);
       }
-      const body = table.createTBody();
-      label.append(header, table, element('p', 'ราคารวม ' + totalText(), 'label-total'), element('p', '(รวมภาษีมูลค่าเพิ่ม)', 'vat'));
-      if (!withBarcode) label.append(notesBlock());
+      const footer = element('footer', undefined, 'label-footer');
+      const summary = element('div', undefined, 'label-summary');
+      const caption = element('div');
+      caption.append(element('strong', 'ราคารวม'), element('p', '(รวมภาษีมูลค่าเพิ่ม)', 'vat'));
+      summary.append(caption, element('p', totalText(), 'label-total'));
+      footer.append(summary);
+      if (!withBarcode) footer.append(notesBlock());
+      const content = element('div', undefined, 'label-content');
+      content.append(header, list, footer);
+      label.append(content);
       return {label, body};
     }
 
-    function barcodeCell(item, barcodeLibrary) {
+    function barcodeCard(item, barcodeLibrary) {
       const {value, format} = printedCode(item);
-      const cell = element('td');
+      const card = element('li', undefined, 'barcode-card');
       if (barcodeLibrary) {
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.classList.add('barcode-svg');
@@ -915,29 +1091,28 @@
         svg.setAttribute('aria-label', 'บาร์โค้ด ' + value);
         try {
           barcodeLibrary(svg, value, {
-            format, font: 'monospace', fontSize: 10, textMargin: 1, width: 1.55, height: 26, margin: 0, marginLeft: 17, marginRight: 17
+            format, displayValue: false, width: 2, height: 42, margin: 0, marginLeft: 24, marginRight: 24
           });
-          cell.append(svg);
-          return cell;
+          // Keep bar height constant while fitting each symbol and its quiet zones to its column.
+          svg.setAttribute('preserveAspectRatio', 'none');
+          card.append(svg);
         } catch {
-          cell.dataset.invalidBarcode = 'true';
+          card.dataset.invalidBarcode = 'true';
         }
       }
-      cell.append(element('span', value, 'barcode-text'));
-      return cell;
+      card.append(element('span', value, 'barcode-text'), element('span', item.name, 'barcode-name'));
+      return card;
     }
 
     function appendLabelRows(pair, item, index, barcodeLibrary) {
       const expiry = normalizedDate(item.expiryDate);
       const detailRow = pair.detail.body.insertRow();
       detailRow.append(
-        element('td', String(index + 1)), element('td', item.name), element('td', String(item.qty), 'center'),
-        element('td', priceText(item.price === null ? null : item.price * item.qty), 'right'),
-        element('td', expiry ? formatDate(expiry) : item.expiryDate || '–')
+        element('td', String(index + 1), 'center'), element('td', item.name), element('td', String(item.qty), 'center'),
+        element('td', priceText(item.price === null ? null : item.price * item.qty), 'amount right'),
+        element('td', expiry ? formatDate(expiry) : item.expiryDate || '–', 'right')
       );
-      const barcodeRow = pair.barcode.body.insertRow();
-      barcodeRow.append(element('td', item.name), barcodeCell(item, barcodeLibrary));
-      return [detailRow, barcodeRow];
+      pair.barcode.body.append(barcodeCard(item, barcodeLibrary));
     }
 
     function labelPair(container) {
@@ -946,38 +1121,54 @@
       return pair;
     }
 
+    function fillLabelPairs(container, barcodeLibrary, forPrint) {
+      for (let start = 0; start < products.length; start += ITEMS_PER_SHEET) {
+        let sheet = container;
+        if (forPrint) {
+          sheet = element('section', undefined, 'print-sheet');
+          container.append(sheet);
+        }
+        const pair = labelPair(sheet);
+        const end = Math.min(start + ITEMS_PER_SHEET, products.length);
+        for (let i = start; i < end; i++) appendLabelRows(pair, products[i], i, barcodeLibrary);
+      }
+    }
+
     function renderPreview() {
       const target = byId('preview-labels');
       target.replaceChildren();
-      if (!products.length) return;
-      const pair = labelPair(target);
-      products.forEach((item, index) => appendLabelRows(pair, item, index, window.JsBarcode));
-    }
-
-    function makePrintSheet() {
-      const sheet = element('section', undefined, 'print-sheet');
-      printArea.append(sheet);
-      return {sheet, pair: labelPair(sheet)};
+      fillLabelPairs(target, window.JsBarcode, false);
     }
 
     function buildPrintLabels(barcodeLibrary) {
       printArea.replaceChildren();
-      const heightProbe = element('div');
-      heightProbe.style.height = '193mm';
-      printArea.append(heightProbe);
-      const maxHeight = heightProbe.getBoundingClientRect().height;
-      heightProbe.remove();
-      let page = makePrintSheet();
-      products.forEach((item, index) => {
-        const rows = appendLabelRows(page.pair, item, index, barcodeLibrary);
-        if (page.sheet.getBoundingClientRect().height > maxHeight && page.pair.detail.body.rows.length > 1) {
-          rows.forEach(row => row.remove());
-          page = makePrintSheet();
-          appendLabelRows(page.pair, item, index, barcodeLibrary);
-        }
-      });
+      fillLabelPairs(printArea, barcodeLibrary, true);
       if (printArea.querySelector('[data-invalid-barcode]')) {
         throw new Error('มีบาร์โค้ดที่สร้างเป็นภาพไม่ได้ กรุณาตรวจสอบรหัสสินค้าในรายการ');
+      }
+    }
+
+    function fitPrintLabels() {
+      for (const label of printArea.querySelectorAll('.label')) {
+        const content = label.firstElementChild;
+        content.style.width = '';
+        content.style.minHeight = '';
+        content.style.transform = '';
+        const height = label.clientHeight - 1;
+        if (content.scrollHeight <= label.clientHeight) continue;
+        // Find the largest scale that fits every line, allowing long names to reflow.
+        let low = height / content.scrollHeight;
+        let high = 1;
+        content.style.minHeight = '0';
+        for (let i = 0; i < 11; i++) {
+          const scale = (low + high) / 2;
+          content.style.width = (100 / scale) + '%';
+          if (content.getBoundingClientRect().height * scale <= height) low = scale;
+          else high = scale;
+        }
+        content.style.width = (100 / low) + '%';
+        content.style.minHeight = (height / low) + 'px';
+        content.style.transform = 'scale(' + low + ')';
       }
     }
 
@@ -1005,6 +1196,8 @@
         if (!products.length) return;
         buildPrintLabels(barcodeLibrary);
         await Promise.all(Array.from(printArea.querySelectorAll('.brand-mark'), logo => logo.decode?.().catch(() => {})));
+        await document.fonts?.ready;
+        fitPrintLabels();
         window.print();
       } catch (error) {
         showStatus(error.message + ' กรุณาลองพิมพ์อีกครั้ง', 'error');
@@ -1026,6 +1219,7 @@
     cameraButton.addEventListener('click', toggleCamera);
     printButton.addEventListener('click', printLabels);
     window.addEventListener('pagehide', closeCamera);
+    window.addEventListener('beforeprint', fitPrintLabels);
     window.addEventListener('afterprint', () => printArea.replaceChildren());
     hamperInput.addEventListener('input', renderTotals);
     returnInput.addEventListener('input', () => {
