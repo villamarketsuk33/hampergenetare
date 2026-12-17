@@ -169,6 +169,16 @@
     .label-summary strong { font-size: 17px; }
     .label .vat { color: #495667; font-size: 12px; }
     .label-total { margin-left: auto; max-width: 100%; text-align: right; overflow-wrap: anywhere; font-size: 23px; line-height: 1.35; font-weight: 750; color: var(--accent); }
+    .label-summary.large-price { container-type: inline-size; background: #fff; gap: 4px 8px; }
+    .large-price .label-total { white-space: nowrap; color: #98132c; line-height: 1.12; }
+    .price-digits {
+      font-family: Arial, "Liberation Sans", sans-serif;
+      font-weight: 900;
+      font-size: 69px;
+      font-size: min(69px, calc((100cqw - 62px) / var(--price-width)));
+      letter-spacing: -0.025em;
+    }
+    .large-price .pending-price { width: 100%; text-align: right; color: var(--red); font-size: 14px; }
     .label .notes { font-size: 12.5px; line-height: 1.5; }
     .label-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 9px 0 6px; }
     .label-dates p + p { padding-left: 10px; border-left: 1px solid var(--rule); }
@@ -233,7 +243,7 @@
     .print-sheet .label .label-expiry { width: 18%; }
     .print-sheet .label-footer { margin-right: 3mm; margin-left: 3mm; padding: 2mm 0; }
     .print-sheet .label-summary { padding: 3px 7px; }
-    .print-sheet .label-summary > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+    .print-sheet .label-summary:not(.large-price) > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
     .print-sheet .label .notes { line-height: 1.32; }
     .print-sheet .label-dates { margin: 5px 0 4px; }
     .print-sheet .label .return-note { margin-top: 4px; }
@@ -888,10 +898,17 @@
       return price === null ? '–' : currency.format(price);
     }
 
-    function totalText() {
+    function formattedTotal() {
       const cents = products.reduce((sum, item) => sum + Math.round((item.price ?? 0) * 100) * item.qty, 0);
-      const total = currency.format(cents / 100) + ' บาท';
-      return products.some(item => item.price === null) ? total + ' (ยังมีรายการรอราคา)' : total;
+      return currency.format(cents / 100);
+    }
+
+    function pendingPriceNote() {
+      return products.some(item => item.price === null) ? ' (ยังมีรายการรอราคา)' : '';
+    }
+
+    function totalText() {
+      return formattedTotal() + ' บาท' + pendingPriceNote();
     }
 
     function renderTotals() {
@@ -1072,7 +1089,20 @@
       const summary = element('div', undefined, 'label-summary');
       const caption = element('div');
       caption.append(element('strong', 'ราคารวม'), element('p', '(รวมภาษีมูลค่าเพิ่ม)', 'vat'));
-      summary.append(caption, element('p', totalText(), 'label-total'));
+      summary.append(caption);
+      if (withBarcode) {
+        summary.append(element('p', totalText(), 'label-total'));
+      } else {
+        summary.classList.add('large-price');
+        const amount = element('p', undefined, 'label-total');
+        const digits = element('span', formattedTotal(), 'price-digits');
+        // Reserve space for the currency while keeping long totals on one line.
+        digits.style.setProperty('--price-width', String(digits.textContent.length * 0.6));
+        amount.append(digits, ' บาท');
+        summary.append(amount);
+        const pending = pendingPriceNote();
+        if (pending) summary.append(element('p', pending, 'pending-price'));
+      }
       footer.append(summary);
       if (!withBarcode) footer.append(notesBlock());
       const content = element('div', undefined, 'label-content');
